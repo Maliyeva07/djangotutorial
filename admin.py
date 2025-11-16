@@ -1,0 +1,18 @@
+from django.contrib import admin
+from .models import Question
+
+class QuestionAdmin(admin.ModelAdmin):
+    fieldsets = [
+        (None, {"fields": ["question_text"]}),
+        ("Date information", {"fields": ["pub_date"]}),
+    ]
+    list_display = ["question_text", "pub_date", "was_published_recently"]
+    list_filter = ["pub_date"]
+    search_fields = ["question_text"]
+
+admin.site.register(Question, QuestionAdmin)
+
+# YENİ KODLAR:
+admin.site.site_header = "Polls Administration"
+admin.site.site_title = "Polls Admin"
+admin.site.index_title = "Welcome to Polls Administration"
